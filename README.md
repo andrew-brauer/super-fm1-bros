@@ -21,8 +21,8 @@ The finished file contains your games, so please **don't share it**.
 The firmware [without games](docs/firmware/super-fm1-bros.fwsc) works too: it shows how to add one, and the keys play a
 simple synth meanwhile.
 
-> **How well tested is it?** The first version (one game, no home screen) runs well on a real FM-1. This version has so
-> far only been tested in simulators. Make a full backup first.
+> **How well tested is it?** This version has been installed on a real FM-1, over the original firmware and over other
+> custom firmwares. Make a full backup first.
 
 ## Hacks
 
