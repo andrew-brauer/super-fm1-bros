@@ -6,6 +6,7 @@
   - three files of the JieLi AC79 SDK (`uboot.boot`, `cfg_tool.bin`, `eq_cfg_hw.bin`), Copyright (c) Zhuhai Jieli Technology Co., Ltd., [Apache-2.0](LICENSES/Apache-2.0.txt).
   - the Barlow Semi Condensed font, by The Barlow Project Authors, [SIL OFL 1.1](LICENSES/OFL-1.1-Barlow.txt).
 - **`docs/player.wasm`** is built from `app/` and `tools/player.c`.
+- **`docs/art/`** is original pixel art drawn by `tools/art.py`, and the Press Start 2P font, by The Press Start 2P Project Authors, [SIL OFL 1.1](LICENSES/OFL-1.1-PressStart2P.txt).
 
 **No Nintendo game, graphics, music or program code is included**, and no ROM hack or patch. The source does contain
 short facts about the original game, such as addresses, tile numbers and Game Genie codes, needed to work with a copy

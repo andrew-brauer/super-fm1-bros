@@ -13,7 +13,7 @@ const ready = () => parts ||= Promise.all([load("firmware/super-fm1-bros.fwsc"),
 
 const cards = HACKS.map((h) => {
   const li = el("li"), state = el("small", "", "file"), link = el("a", h.where || "Get it from the author");
-  li.append(el("b", h.title), el("small", "by " + h.author), el("p", h.what));
+  li.append(el("i", "", "block"), el("b", h.title), el("small", "by " + h.author), el("p", h.what));
   link.href = h.url; link.target = "_blank"; link.rel = "noopener"; li.append(link, state); $("hacks").append(li);
   return { h, li, state };
 });
@@ -30,6 +30,9 @@ function show() {
   }));
   $("room").hidden = !made; $("make").disabled = !made;
   if (made) { $("bar").value = 100 * made.used / made.room; $("left").textContent = `${made.games.length} of ${MAX_GAMES} games`; }
+  document.body.classList.toggle("ready", !!made); document.body.classList.toggle("found", !!base);
+  $("hud-games").textContent = String(made ? made.games.length : 0).padStart(2, "0");
+  $("hud-room").textContent = made ? Math.max(0, Math.floor(100 - 100 * made.used / made.room)) + "%" : "100%";
   $("state").textContent = made ? "Ready." : base ? "" : "Add the original game first.";
 }
 
@@ -46,7 +49,10 @@ function run(change) {
   });
   return queue;
 }
-const say = (s, cls) => $("said").append(el("p", s, cls));
+const say = (s, cls) => { $("said").append(el("p", s, cls)); if (cls === "good") pop(); };
+// a coin jumps out of the block for every file that is added
+let pops = 0;
+function pop() { const c = el("i", "", "coin pop"); setTimeout(() => { $("block").append(c); setTimeout(() => { c.remove(); pops--; }, 700); }, 180 * pops++); }
 
 function add(list) {
   const files = [...list]; if (!files.length) return;
@@ -66,6 +72,9 @@ function add(list) {
   });
 }
 
+const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) $("hud-world").textContent = e.target.dataset.world; }, { rootMargin: "-45% 0px -54% 0px" });
+document.querySelectorAll("[data-world]").forEach((s) => seen.observe(s));
+
 $("pick").onchange = (e) => { add(e.target.files); e.target.value = ""; };
 let depth = 0; const over = (n) => { depth = Math.max(0, n); document.body.classList.toggle("over", depth > 0); };
 addEventListener("dragenter", (e) => { e.preventDefault(); over(depth + 1); });
@@ -76,6 +85,6 @@ $("make").onclick = () => {
   if (!made) return;
   const a = el("a"); a.href = URL.createObjectURL(new Blob([made.fwsc], { type: "application/octet-stream" })); a.download = "super-fm1-bros-my-games.fwsc";
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  $("state").textContent = "Downloaded. Now step 4.";
+  $("state").textContent = "Downloaded. Next, World 1-4: put it on the FM-1.";
 };
 show();
