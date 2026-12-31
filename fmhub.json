@@ -4,5 +4,6 @@
   "kinds": ["other"],
   "image": "docs/card.png",
   "color": "#FFCE54",
-  "sounds": "none"
+  "sounds": "none",
+  "verify": "hub-83acbb81"
 }
