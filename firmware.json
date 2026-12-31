@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "superfm1",
+  "name": "Super FM-1 Bros",
+  "author": "andrew-brauer",
+  "license": "MPL-2.0",
+  "tagline": "a small NES player and piano: add your own game file on a web page",
+  "description": "A small NES player for the FM-1. Add your own Super Mario Bros. file and ROM hacks on a web page, then play them with the keys: stage select, save states, a speedrun timer, 14 characters, cheats, and a piano mode with drums. Without a game it is a simple 27-key synth. No game is included.",
+  "tags": ["game", "synth"],
+  "install": "https://andrew-brauer.github.io/super-fm1-bros/",
+  "site": "https://andrew-brauer.github.io/super-fm1-bros/",
+  "source": "https://github.com/andrew-brauer/super-fm1-bros",
+  "screenshot": "docs/card.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["screen-reader"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp."
+}

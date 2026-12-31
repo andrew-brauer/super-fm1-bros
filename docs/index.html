@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super FM-1 Bros: add your games</title>
+<meta name="description" content="Put your own Super Mario Bros. game file and ROM hacks on an M-VAVE FM-1. Everything happens in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="card.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <img src="card.png" width="240" height="240" alt="The FM-1's screen: Super FM-1 Bros, add your own game">
+  <div>
+    <h1>Super FM-1 Bros</h1>
+    <p class="lead">Play Super Mario Bros. and its ROM hacks on your M-VAVE FM-1 synth. Add your own game file here, and download firmware made just for you.</p>
+    <p class="private">Your files stay on this computer. Nothing is uploaded.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="h1a">
+    <h2 id="h1a"><span>1</span> Add your game</h2>
+    <p>You need your own copy of the original <b>Super Mario Bros.</b> as a <code>.nes</code> file. It isn't included, and this page can't tell you where to get one.</p>
+    <label id="drop" class="drop">
+      <input id="pick" type="file" multiple accept=".nes,.ips,.bps,.zip">
+      <b>Drop files here, or click to choose</b>
+      <small>Games and ROM hacks together: .nes, .ips, .bps or .zip</small>
+    </label>
+    <div id="said" role="status" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="h2a">
+    <h2 id="h2a"><span>2</span> Add ROM hacks <small>if you like</small></h2>
+    <p>Download a hack from its author's page, then drop the file above. There's no need to patch or unzip anything. Other Super Mario Bros. hacks work too, and other small NES games may.</p>
+    <ul id="hacks" class="cards"></ul>
+    <noscript><p class="bad">This page needs JavaScript.</p></noscript>
+  </section>
+
+  <section aria-labelledby="h3a">
+    <h2 id="h3a"><span>3</span> Get your firmware</h2>
+    <div id="games" class="wheel"></div>
+    <p id="room" hidden><progress id="bar" max="100" value="0"></progress> <span id="left"></span></p>
+    <p><button id="make" disabled>Download firmware</button> <span id="state">Add the original game first.</span></p>
+    <p class="note">The file contains your games, so keep it to yourself. Don't share it or post it online.</p>
+  </section>
+
+  <section aria-labelledby="h4a">
+    <h2 id="h4a"><span>4</span> Put it on the FM-1</h2>
+    <ol>
+      <li><b>Back up first.</b> Installing replaces the firmware that's on your FM-1 now. Its saved work may be lost.</li>
+      <li>Open <a href="https://github.com/jvitkauskas/m-flasher" target="_blank" rel="noopener">M-Flasher</a>. Turn the FM-1 off, hold <kbd>REC</kbd> while you turn it on, and connect it by USB.</li>
+      <li>Choose the file you downloaded and install it. Don't unplug until it's done.</li>
+    </ol>
+    <p>Want another game later? Come back, add all your files again and install the new file. Your records stay.</p>
+  </section>
+
+  <section aria-labelledby="h5a">
+    <h2 id="h5a">Controls</h2>
+    <table>
+      <tr><th>Move</th><td>low F left, low A right, low G down, low G♯ up</td></tr>
+      <tr><th>Jump (A)</th><td>high G</td></tr>
+      <tr><th>Run and fire (B)</th><td>high F</td></tr>
+      <tr><th>Start / pause</th><td>PLAY</td></tr>
+      <tr><th>Home screen</th><td>HOME</td></tr>
+      <tr><th>Choose in menus</th><td>turn SELECT, then press it</td></tr>
+      <tr><th>Save and load</th><td>SAVE and REC; OCT− and OCT+ change the slot</td></tr>
+      <tr><th>Mario piano</th><td>ARP on the home screen</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/andrew-brauer/super-fm1-bros">Source code</a> under MPL-2.0. <a href="firmware/super-fm1-bros.fwsc" download>Firmware without games</a>.</p>
+  <p>A fan project. Not made, approved or supported by Nintendo or M-VAVE. Super Mario Bros. is a trademark of Nintendo. No Nintendo game, graphics or sound is included. Hacks belong to their authors. Use at your own risk.</p>
+</footer>
+</body>
+</html>

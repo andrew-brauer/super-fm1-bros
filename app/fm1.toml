@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MPL-2.0
+# Build settings for fm1-base's tools/build.py
+name = "SUPERFM1"
+title = "Super FM-1 Bros"
+id_prefix = "FM-1_1985"
+usb_manufacturer = "fm1-base"
+usb_product = "Super FM-1 Bros"
+o2 = ["nes.c", "player.c", "menu.c", "launch.c", "draw.c", "looks.c", "run.c", "saves.c", "squeeze.c", "piano.c", "pack.c", "chime.c"]
+o2_cflags = ["-DNES_ON_FM1=1"]
+gen = ["../tools/pack_data.py {gen}/pack_data.h"]
+words = "words.tsv"
+ble = false
+usb_audio_in = false
+usb_audio_out = false
+author = "andrew-brauer"
+licence = "MPL-2.0"
+description = "A small NES player for the FM-1. Add your own Super Mario Bros. file and ROM hacks on a web page, then play them with the keys: stage select, save states, a speedrun timer, 14 characters, cheats, and a piano mode with drums. Without a game it is a simple 27-key synth. No game is included."
+tags = ["game", "synth"]
+repo = "https://github.com/andrew-brauer/super-fm1-bros"
+site = "https://andrew-brauer.github.io/super-fm1-bros/"
+install = "https://andrew-brauer.github.io/super-fm1-bros/"
+screenshot = "docs/card.png"
+credits = "Built on fm1-base and felucca-bsp."
+tagline = "a small NES player and piano: add your own game file on a web page"

@@ -1,0 +1,14 @@
+# Tests the web page's code, and that no game data got into the repository.
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node tools/check_clean.mjs
+      - run: node tests/web_test.mjs

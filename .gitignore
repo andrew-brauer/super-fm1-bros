@@ -1,0 +1,18 @@
+# Games, patches and firmware with games in it never go into this repository.
+*.nes
+*.ips
+*.bps
+*.zip
+*.fwsc
+!docs/firmware/super-fm1-bros.fwsc
+hacks/
+build/
+gen/
+out/
+*.exe
+*.o
+*.raw
+*.wav
+*.565
+__pycache__/
+.claude/

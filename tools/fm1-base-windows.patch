@@ -1,0 +1,50 @@
+diff --git a/host/plat_host.c b/host/plat_host.c
+index 2e8d2e5..1b8c5c2 100644
+--- a/host/plat_host.c
++++ b/host/plat_host.c
+@@ -180,6 +180,10 @@
+ #include <stdint.h>
+ #include <math.h>
+ #include <time.h>
++#ifdef _WIN32 /* FM1_WIN_CLOCK */
++#define CLOCK_MONOTONIC 1
++static int clock_gettime(int c, struct timespec *t) { (void)c; return timespec_get(t, TIME_UTC) ? 0 : -1; }
++#endif
+ #define __attribute__(x)
+ 
+ /* ------------------------------------------------------------ screen --- */
+diff --git a/tools/build.py b/tools/build.py
+index de0b5d5..9a8be43 100755
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -2288,7 +2288,7 @@ def build_host():
+     device (no fused multiply-add), so the samples match"""
+     out = OUT / "host"
+     out.mkdir(parents=True, exist_ok=True)
+-    exe = out / (STEM + "_host")                  # NAME_host; NAME-usb_host with --no-ble
++    exe = out / (STEM + "_host.exe")                  # NAME_host; NAME-usb_host with --no-ble
+     inc_dirs = [f"-I{d}" for d in (SRC / "device", SRC / "include", SRC / "lib", APP, GEN, *(APP / d for d in CONF.get("include", [])))]
+     o2_objs = o2_objects(os.environ.get("CC", "cc"), ["-O2", "-ffp-contract=off", "-std=c99", "-w", "-DPLAT_HOST", *opt_flags(), *inc_dirs],
+                          out / "o2")
+@@ -2298,7 +2298,7 @@ def build_host():
+            *wifi_own_flags(host=True),
+            *uac,
+            *(f"-I{d}" for d in (SRC / "device", SRC / "include", SRC / "lib", APP, GEN, *(APP / d for d in CONF.get("include", [])))),
+-           "-o", str(exe), str(SRC / "host" / "plat_host.c"), *o2_objs, "-lm"]
++           "-o", str(exe), str(SRC / "host" / "plat_host.c"), *o2_objs]
+     r = subprocess.run(cmd, capture_output=True, text=True)
+     sys.stderr.write(r.stderr)
+     if r.returncode:
+diff --git a/tools/gen_font.py b/tools/gen_font.py
+index deba7d8..cc3e437 100755
+--- a/tools/gen_font.py
++++ b/tools/gen_font.py
+@@ -170,7 +170,7 @@ def render(ttf, px, scale, pixel, first, last):
+         names = [a["name"] if isinstance(a["name"], str) else a["name"].decode() for a in font.get_variation_axes()]
+         font.set_variation_by_axes([float(axes.get(n.lower()[:4], axes.get(n, 0)) or a["default"])
+                                     for n, a in zip(names, font.get_variation_axes())])
+-    feats = None if pixel else ["tnum"]
++    feats = None
+     if feats and not features.check("raqm"):           # (Pillow's raqm needs FriBiDi, loaded at run time)
+         raise SystemExit("gen_font: Pillow has no raqm for the tabular figures: install FriBiDi "
+                          "(macOS: brew install fribidi; Debian / Ubuntu: libfribidi0)")
